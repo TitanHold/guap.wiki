@@ -21,3 +21,5 @@
 | `guap custody [--json]` | Inspect the SHA-256/512 Merkle custody audit ledger |
 | `guap ask "<QUESTION>"` | Troubleshoot via local loopback `llama-server` |
 | `guap mcp [--tools]` | Run the 6-meta-tool MCP `stdio` server |
+| `guap bundle create --out <DIR> [--bin-dir <DIR>] [--llama-server <FILE>] [--gguf <FILE>] [--include-cuda]` | Assemble a self-contained `guap-portable` folder/USB bundle with companion DLLs and SHA-256/512 Merkle `CustodyManifest` |
+| `guap bundle verify [--dir <DIR>]` | Verify every artifact and dual SHA-256/512 Merkle root inside a `guap-portable` bundle |
