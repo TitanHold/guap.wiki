@@ -1,0 +1,12 @@
+### GUAP Appliance Wiki
+- [[Home]]
+- [[Architecture]]
+- [[CLI-Reference]]
+- [[Dual-GUI-Guide]]
+- [[GUI-Framework-Decision-and-Comparison]]
+- [[MCP-Server-Guide]]
+- [[Runbooks-and-Approval-Cards]]
+- [[Reports-and-Forensic-Exports]]
+- [[Validation-Rules-and-Exit-Codes]]
+- [[Building-Testing-and-CI-CD]]
+- [[Security-and-Stability]]
