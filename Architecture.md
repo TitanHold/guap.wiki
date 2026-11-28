@@ -2,7 +2,7 @@
 
 ## 7-Crate Workspace Layout
 
-`guap` uses Cargo `resolver = "2"`, Rust `edition = "2024"` (`rust-version = "1.88"`), and `#![forbid(unsafe_code)]` across every crate:
+`guap` uses Cargo `resolver = "2"`, Rust `edition = "2024"` (`rust-version = "1.89"`), and `#![forbid(unsafe_code)]` across every crate:
 
 1. **`guap-catalog`:** Discovers sibling/portable/installed GUAP suites (`sys2rust`, `net2rust`, `forensics2rust`, `winctl2rust`, `fs2rust`, `chrome2rust`, `mail2rust`, `mail2mail`, `android2rust`, `robocopy2rust`), indexes tool schemas via `--tools` or `metadata.json`, and executes bounded-timeout JSON-RPC 2.0 `stdio` calls.
 2. **`guap-runbooks`:** Implements the 6 Core v1 deterministic IT runbooks, compacts outputs into `<1,500`-token digests, and generates SHA-256/SHA-512 Merkle `CustodyManifest` receipts via `guap-export`.
