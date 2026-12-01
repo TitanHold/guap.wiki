@@ -1,5 +1,6 @@
 ### GUAP Appliance Wiki
 - [[Home]]
+- [[Roadmap]]
 - [[Architecture]]
 - [[CLI-Reference]]
 - [[Dual-GUI-Guide]]
