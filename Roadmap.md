@@ -59,19 +59,19 @@ This page tracks the planned Dual-Mode architecture combining **Live-Host Native
 ## Phased Delivery Checklist (Planned)
 
 ### Phase 1: Target-Mode Metadata & Capability Classification
-- [ ] Extend `metadata.json` across all 10 suites with `target_mode` (`live-host` | `offline-artifact` | `dual`), `offline_args`, `supported_os`, `requires_elevation_live`, and `unavailable_reason_offline`.
-- [ ] Implement `TargetMode` parsing and `available_in_profile()` filtering in `guap-catalog`.
-- [ ] Update `guap_find_tools` in `guap-router` to label `live-only` tools when `usb-forensics` is active.
+- [x] Extend `metadata.json` across all 10 suites with `target_mode` (`live-host` | `offline-artifact` | `dual`), `offline_args`, `supported_os`, `requires_elevation_live`, and `unavailable_reason_offline`.
+- [x] Implement `TargetMode` parsing and `tools_for_profile()` filtering in `guap-catalog`.
+- [x] Update `guap_find_tools` in `guap-router` to label `live-only` tools when `usb-forensics` is active.
 - [ ] Surface mode-compatibility badges in `guap-table`, `guap-gui-win32`, and `guap-gui-iced`.
 
 ### Phase 2: `usb-forensics` Policy Locks, Mount Guards & Custody Chaining
-- [ ] Enforce `PolicyMode::ReadOnlyOnly` in `guap-router` and `guap-mcp`, returning JSON-RPC `-32003` for writes.
+- [x] Enforce `PolicyMode::ReadOnlyOnly` in `guap-router` and `guap-mcp`, returning JSON-RPC `-32003` for writes.
 - [ ] Validate `ro,noexec,nosuid,nodev` mount flags on `--evidence-root` and enforce write-separation against `--custody-dir`.
-- [ ] Implement `guap custody chain` and `guap custody verify` to link pre-boot live baselines to post-boot USB manifests.
+- [x] Implement `guap custody chain` and `guap custody verify` to link pre-boot live baselines to post-boot USB manifests.
 
 ### Phase 3: Bundle Packaging, Runbook #7 & `guap-e2e` Verification
-- [ ] Implement Runbook #7 (`usb_offline_triage`) and edge-case status reporting in `guap-runbooks`.
-- [ ] Extend `guap bundle create --profile usb-forensics` and `guap bundle verify`.
+- [x] Implement Runbook #7 (`usb_offline_triage`) and edge-case status reporting in `guap-runbooks`.
+- [x] Extend `guap bundle create --profile usb-forensics` and `guap bundle verify`.
 - [ ] Update `guap-iced` (`tiny-skia`) and `guap-win32` with active profile badges and `RO PASS` / `RW ALERT` mount indicators.
 - [ ] Add `guap-e2e` Tier-4 checks for catalog parity (`326` tools), `-32003` refusal, zero-write disk checksums, and cross-OS R4 compliance.
 
