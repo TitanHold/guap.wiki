@@ -9,6 +9,14 @@
 5. `network_and_lan_triage` — Active TCP/UDP sockets, routing table, DNS latency, and LAN connectivity.
 6. `mail_browser_device_rescue` — Browser profile discovery, PST/mailbox readiness, and Android ADB/Fastboot environment checks.
 
-## Human Approval Cards
+## Human Approval Cards & Compensating Rollback
 
-Any remediation staged via `guap stage` or `guap_stage_fix` executes `dry_run: true` first (or synthesizes a safe non-executing preview if the downstream schema lacks `dry_run`) and inserts a `pending` row in `approval_cards`. A human operator reviews and approves it via `guap approvals approve <card_id>`.
+Any remediation staged via `guap stage` or `guap_stage_fix` executes `dry_run: true` first (or synthesizes a safe non-executing preview if the downstream schema lacks `dry_run`) and inserts a `pending` row in `approval_cards`. A human operator reviews and approves it via `guap approvals approve <card_id>` or the Cockpit `Approve` button, writing `<card_id>.receipt.json` and `<card_id>.custody.json`.
+
+### Human-Only Compensating Rollback Lifecycle (`RouterEngine::rollback_card`)
+Executed Approval Cards whose `execution_result.rollback_snapshot` is marked `restorable: true` can be rolled back strictly by a human operator (via `guap approvals rollback <card_id> [--dry-run] [--json]` or Cockpit `1-Click Undo` / `RollbackCardGuiAction`; never exposed to the 6 LLM meta-tools):
+
+1. **Profile Lockout**: Blocked with JSON-RPC `-32003` (`RouterError::PolicyDenied`) when `TargetProfile::UsbForensics` is active.
+2. **Strict Receipt & Merkle Verification**: Before replaying any rollback, `RouterEngine::rollback_card()` runs `verify_custody_manifest_strict()` against `<card_id>.custody.json` and verifies `<card_id>.receipt.json` byte length, SHA-256, SHA-512, `card_id`, `status == "executed"`, and SQLite `custody_merkle_sha256` parity. Any tampered or missing receipt is rejected (`RouterError::CustodyChainTampered`).
+3. **Preview (`--dry-run`) vs. Atomic State Transition**: With `--dry-run`, invokes downstream `guap/rollback` in `DryRunPreview` mode without mutating SQLite or host state. For live rollback, claims the card atomically inside `BEGIN IMMEDIATE` (`executed -> rolling_back`), invokes `SuiteCatalog::rollback_tool()` (`guap/rollback`), and transitions to `rolled_back` or `rollback_failed`.
+4. **Chained Rollback Custody**: Persists `<card_id>.rollback.receipt.json` and `<card_id>.rollback.custody.json` parent-chained from the approval `CustodyManifest` (`manifest.chain_from_parent(&approval_manifest)`) and appends `rollback_card:<status>` to `custody_log`.
