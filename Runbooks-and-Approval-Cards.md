@@ -1,6 +1,6 @@
 # Runbooks and Approval Cards
 
-## Six Core v1 Deterministic IT Runbooks
+## Seven Deterministic IT Runbooks (6 Live-Host + Runbook #7 Offline)
 
 1. `health_and_security_posture` — Defender/WSC posture, critical services/drivers, and SMART volume health.
 2. `slowdown_and_startup_triage` — Top CPU/RAM processes, logon startup autoruns, scheduled tasks, and disk I/O counters.
@@ -8,6 +8,7 @@
 4. `storage_and_backup_audit` — Mounted volumes, SMART telemetry, folder growth, and Robocopy backup validation readiness.
 5. `network_and_lan_triage` — Active TCP/UDP sockets, routing table, DNS latency, and LAN connectivity.
 6. `mail_browser_device_rescue` — Browser profile discovery, PST/mailbox readiness, and Android ADB/Fastboot environment checks.
+7. `usb_offline_triage` (Runbook #7, `--profile usb-forensics`) — Non-destructive Live-Boot-USB offline artifact triage (`verify_mounts`, `parse_sys_hives`, `audit_event_logs`, `extract_browser`, `generate_manifest`) with `--evidence-root` / `--custody-dir` write separation, edge-case status reporting (`VOLUME_ENCRYPTED`, `HIBERNATION_ACTIVE`, `LIVE_ONLY_SKIPPED`), and chained `CustodyManifest` output.
 
 ## Human Approval Cards & Compensating Rollback
 
