@@ -3,7 +3,7 @@
 `guap` ships two desktop consoles exposing the same 7 `TableProvider` tabs:
 
 1. `catalog.suites` — Discovered GUAP suites, versions, readiness, and MCP launch targets
-2. `catalog.tools` — All 326 indexed tools with access tiers and JSON schemas in the detail pane
+2. `catalog.tools` — All 329 indexed tools with access tiers and JSON schemas in the detail pane
 3. `runbooks.catalog` — Six deterministic IT triage runbooks
 4. `runbooks.findings` — Live/cached diagnostic step findings
 5. `router.approvals` — Staged remediation Approval Cards

@@ -14,7 +14,7 @@
 | --- | --- |
 | `guap status [--json]` | Display host posture, local `llama-server` status, discovered suites, indexed tools, and pending Approval Cards |
 | `guap suites [--format md\|json\|csv\|tsv\|html] [--json]` | Export discovered GUAP domain suites table |
-| `guap tools [--search <Q>] [--domain <D>] [--suite <S>] [--readonly] [--json]` | Search or browse the 326 federated tools |
+| `guap tools [--search <Q>] [--domain <D>] [--suite <S>] [--readonly] [--json]` | Search or browse the 329 federated tools |
 | `guap call <SUITE/TOOL> [--args <JSON>] [--max-rows <N>] [--json]` | Invoke any read-only suite tool |
 | `guap runbook list [--json]` / `guap runbook run <ID> [--format md\|json\|csv\|html] [--json]` | Execute deterministic IT triage runbooks with Merkle custody receipts |
 | `guap stage <SUITE/TOOL> --rationale <TEXT> [--rollback <TEXT>] [--args <JSON>] [--json]` | Run non-destructive `dry_run` preview and stage a pending Approval Card |
