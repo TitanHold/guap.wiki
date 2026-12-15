@@ -1,6 +1,7 @@
 # GUAP Flagship Appliance (`guap`)
 
 > [!WARNING]
+> [!WARNING]
 > **Status: Active Development — Not Ready for Public Use.** GUAP is currently under active development; APIs, CLI flags, profiles, and packaging formats are subject to change and are not yet ready for production or public use.
 
 Welcome to the wiki for **`guap`** — the flagship single-machine, pure-Rust offline AI + human IT administration appliance for the [GUAP (*Generalized Utility & Administration Platform*)](https://guap.ca/guap/) ecosystem.

@@ -1,1 +1,1 @@
-GUAP Flagship Appliance (`guap` `v0.1.0`) · [guap.ca/guap/](https://guap.ca/guap/) · Apache-2.0
+**guap** (`v0.1.0`, Alpha) • [guap.ca/guap/](https://guap.ca/guap/) • 7 Crates • 7 Deterministic Runbooks • 329 Federated MCP Tools • Rust 2024 Edition (`1.89+`) • Apache-2.0 • [Repository](https://github.com/TitanHold/guap) • [Security Policy](https://github.com/TitanHold/guap/blob/main/SECURITY.md)
