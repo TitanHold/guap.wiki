@@ -30,3 +30,6 @@ Welcome to the wiki for **`guap`** — the flagship single-machine, pure-Rust of
 - [[Validation-Rules-and-Exit-Codes]]
 - [[Building-Testing-and-CI-CD]]
 - [[Security-and-Stability]]
+
+
+> **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.

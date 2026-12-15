@@ -12,8 +12,8 @@ This page tracks the planned Dual-Mode architecture combining **Live-Host Native
 | Dimension | `live-host` Mode (Active) | `usb-forensics` Mode (Planned) |
 | --- | --- | --- |
 | **Primary Use Case** | Active host triage, health/security posture checks, approval-gated remediation | Air-gapped dead-box & incident-response triage from a minimal Linux Live USB |
-| **Target Execution** | Native Win32/WMI/COM/ETW, Linux POSIX/procfs/sysfs, macOS | Minimal Linux Live-Boot USB (`x86_64-unknown-linux-gnu`) running in RAM |
-| **Evidence & Writes** | Host access with dry-run SQLite Approval Cards | Evidence root verified fail-closed via `guap-volume` (`ro,noatime,nodev,noexec,nosuid` on Linux/macOS; `FILE_READ_ONLY_VOLUME` + write-protected disk on Windows); writes isolated to `/custody/<case_id>/` |
+| **Target Execution** | Native Win32/WMI/COM/ETW, Linux POSIX/procfs/sysfs (macOS currently unsupported) | Minimal Linux Live-Boot USB (`x86_64-unknown-linux-gnu`) running in RAM |
+| **Evidence & Writes** | Host access with dry-run SQLite Approval Cards | Evidence root verified fail-closed via `guap-volume` (`ro,noatime,nodev,noexec,nosuid` on Linux; `FILE_READ_ONLY_VOLUME` + write-protected disk on Windows); writes isolated to `/custody/<case_id>/` |
 | **Parsers** | Live OS APIs & suite probes | Pure-Rust offline parsers (NTFS/ext4/APFS, Registry hives, EVTX, SQLite, PST/MBOX, PCAP) |
 | **GUI Rendering** | Win32 `winsafe` + `guap-iced` | Zero-GPU `guap-iced` software rendering (`tiny-skia`) |
 | **Policy Engine** | `ReadOnlyOnly` default; `ApprovalRequired` for staged fixes | Hard-locked `PolicyMode::ReadOnlyOnly` (JSON-RPC `-32003` refusal on writes) |
@@ -43,7 +43,7 @@ This page tracks the planned Dual-Mode architecture combining **Live-Host Native
 
 | Step | Action | Primary Mechanism | Objective / Behavior |
 | --- | --- | --- | --- |
-| **1** | `verify_mounts` | `guap-volume` | Fail-closed evidence-root probe (`ro,noatime,nodev,noexec,nosuid` via `/proc/mounts` on Linux or `statfs(2)` on macOS; `FILE_READ_ONLY_VOLUME` + `IOCTL_DISK_IS_WRITABLE` `ERROR_WRITE_PROTECT` on Windows); refuses to proceed if probe fails |
+| **1** | `verify_mounts` | `guap-volume` | Fail-closed evidence-root probe (`ro,noatime,nodev,noexec,nosuid` via `/proc/mounts` on Linux `FILE_READ_ONLY_VOLUME` + `IOCTL_DISK_IS_WRITABLE` `ERROR_WRITE_PROTECT` on Windows); refuses to proceed if probe fails |
 | **2** | `check_sys_hives` | Offline existence probe | Non-destructive existence check for `SYSTEM`, `SOFTWARE`, `SAM`, `NTUSER.DAT` hives (`SYSTEM_HIVE_MISSING` flagged when absent) |
 | **3** | `check_event_logs` | Offline existence probe | Non-destructive existence check for `.evtx` log directories/files under `--evidence-root` |
 | **4** | `check_browser_artifacts` | Offline existence probe | Non-destructive existence check for offline browser profile artifacts under `--evidence-root` |
@@ -67,7 +67,7 @@ This page tracks the planned Dual-Mode architecture combining **Live-Host Native
 
 ### Phase 2: `usb-forensics` Policy Locks, Mount Guards & Custody Chaining
 - [x] Enforce `PolicyMode::ReadOnlyOnly` in `guap-router` and `guap-mcp`, returning JSON-RPC `-32003` for writes.
-- [x] Validate host-specific read-only evidence-root posture via `guap-volume` (`ro,noatime,nodev,noexec,nosuid` on Linux/macOS; `FILE_READ_ONLY_VOLUME` + write-protected disk on Windows) on `--evidence-root` and enforce write-separation against `--custody-dir`.
+- [x] Validate host-specific read-only evidence-root posture via `guap-volume` (`ro,noatime,nodev,noexec,nosuid` on Linux; `FILE_READ_ONLY_VOLUME` + write-protected disk on Windows) on `--evidence-root` and enforce write-separation against `--custody-dir`.
 - [x] Implement `guap custody chain` and `guap custody verify` to link pre-boot live baselines to post-boot USB manifests.
 
 ### Phase 3: Bundle Packaging, Runbook #7 & `guap-e2e` Verification
