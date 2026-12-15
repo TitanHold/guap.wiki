@@ -33,3 +33,13 @@ Welcome to the wiki for **`guap`** — the flagship single-machine, pure-Rust of
 
 
 > **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
+
+<!-- GUAP-ALPHA-START -->
+## v1 Alpha Pre-Release & Screenshots
+
+- **Initial v1 Alpha Release (`2026.12.15-5897`)**: [GUAP v1 Alpha (2026.12.15-5897)](https://github.com/TitanHold/guap/releases/tag/2026.12.15-5897) *(Windows `x86_64` static CRT + Linux `x86_64`; macOS not currently supported; Windows Sandbox verified `20/20`)*.
+
+| Native Win32 (`guap-win32.exe`) | Cross-Platform Iced 0.14 (`guap-iced`) |
+| :---: | :---: |
+| ![guap Win32 GUI](https://raw.githubusercontent.com/TitanHold/guap/main/docs/screenshots/guap-win32.png) | ![guap Iced GUI](https://raw.githubusercontent.com/TitanHold/guap/main/docs/screenshots/guap-iced.png) |
+<!-- GUAP-ALPHA-END -->
